@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+*.db
+*.db-journal
+*.log
+TestResults/
+publish/
+artifacts/
+*.zip
+secrets*.json
+.DS_Store

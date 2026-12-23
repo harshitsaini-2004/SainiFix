@@ -1,0 +1,39 @@
+# Builds, tests and publishes SainiFix on a real Windows machine (GitHub Actions).
+# NOT TESTED until the repository is pushed to GitHub. GUI behavior (tray, Alt+X, drag) still needs a person on a Windows laptop.
+name: windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore SainiFix.sln
+      - run: dotnet build SainiFix.sln -c Release --no-restore
+      - run: dotnet test SainiFix.sln -c Release --no-build
+      - name: Publish single-file exe
+        run: >
+          dotnet publish src/SainiFix.App/SainiFix.App.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o artifacts/win-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SainiFix-win-x64
+          path: artifacts/win-x64/SainiFix.exe
+      - name: Build installer (Inno Setup)
+        continue-on-error: true
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\SainiFix.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SainiFix-installer
+          path: artifacts/installer/*.exe
+          if-no-files-found: ignore

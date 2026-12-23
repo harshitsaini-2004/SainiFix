@@ -1,0 +1,134 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SainiFix.App.ViewModels"
+        x:Class="SainiFix.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="SainiFix"
+        Icon="avares://SainiFix/Assets/sainifix.png"
+        Width="420" Height="560"
+        MinWidth="340" MinHeight="420"
+        MaxWidth="720" MaxHeight="900"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        Classes.reduce-motion="{Binding ReduceMotion}"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        Topmost="{Binding AlwaysOnTop}"
+        Opacity="{Binding WindowOpacity}"
+        FontFamily="Segoe UI"
+        FontSize="13">
+
+  <Grid>
+    <Border Background="{DynamicResource PanelBackgroundBrush}"
+            BorderBrush="{DynamicResource BorderSubtleBrush}"
+            BorderThickness="1"
+            CornerRadius="14"
+            ClipToBounds="True">
+      <Grid RowDefinitions="52,*,36">
+
+        <!-- Header: only the left region drags the window; buttons sit outside it -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="12,0">
+          <Border Grid.Column="0" Background="Transparent" PointerPressed="OnHeaderPointerPressed">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <Border Width="22" Height="22" CornerRadius="6" Background="{DynamicResource AccentPrimaryBrush}" />
+              <TextBlock Classes="window-title" Text="{Binding Title}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button Classes="icon" Command="{Binding OpenSettingsCommand}"
+                    ToolTip.Tip="Open settings" AutomationProperties.Name="Open settings">
+              <Path Data="M2,4.5 H14 M2,11.5 H14 M10,2.5 V6.5 M6,9.5 V13.5"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.75" StrokeLineCap="Round" Width="16" Height="16" Stretch="None" />
+            </Button>
+            <Button Classes="icon" Command="{Binding HideCommand}"
+                    ToolTip.Tip="Hide SainiFix (keeps running; restore it from the tray icon or shortcut)"
+                    AutomationProperties.Name="Hide SainiFix">
+              <Path Data="M3,8 H13"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.75" StrokeLineCap="Round" Width="16" Height="16" Stretch="None" />
+            </Button>
+            <Button Classes="icon" Command="{Binding ExitCommand}"
+                    ToolTip.Tip="Exit SainiFix" AutomationProperties.Name="Exit SainiFix">
+              <Path Data="M4,4 L12,12 M12,4 L4,12"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.75" StrokeLineCap="Round" Width="16" Height="16" Stretch="None" />
+            </Button>
+          </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="12,0,12,12" Spacing="10">
+          <!-- First launch: short welcome with one real action -->
+          <Border Classes="card" IsVisible="{Binding IsWelcomeVisible}">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="page-title" Text="Welcome to SainiFix" />
+              <TextBlock Classes="body" Text="{Binding Tagline}" />
+              <TextBlock Classes="body" Text="A floating panel you control. Drag it by the header, resize it from its edges, and keep it above other windows or not, as you prefer. It works offline and sends nothing anywhere." />
+              <TextBlock Classes="body" Text="Hide keeps it running in the tray. Exit closes it completely." />
+              <Button Classes="primary" HorizontalAlignment="Left" Content="Get started"
+                      Command="{Binding DismissWelcomeCommand}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" IsVisible="{Binding !IsWelcomeVisible}">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="page-title" Text="SainiFix" />
+              <TextBlock Classes="body" Text="{Binding Tagline}" />
+              <TextBlock Classes="body" Text="{Binding Description}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="section" Text="Show or hide shortcut" />
+              <ItemsControl ItemsSource="{Binding ShortcutKeys}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <Border Classes="keycap"><TextBlock Text="{Binding}" /></Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="body" Text="{Binding ShortcutHint}" />
+              <Button Classes="primary" HorizontalAlignment="Left" Content="Open settings"
+                      Command="{Binding OpenSettingsCommand}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="16,0">
+          <TextBlock Grid.Column="0" Classes="caption" Text="{Binding VersionText}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Classes="caption" Classes.error="{Binding HasError}" Text="{Binding StatusMessage}"
+                     HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </Grid>
+
+      </Grid>
+    </Border>
+
+    <!-- Resize grips (borderless window): edges are 6 px, corners 12 px -->
+    <Border Tag="West" Width="6" HorizontalAlignment="Left" Margin="0,12" Background="Transparent"
+            Cursor="SizeWestEast" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="East" Width="6" HorizontalAlignment="Right" Margin="0,12" Background="Transparent"
+            Cursor="SizeWestEast" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="North" Height="6" VerticalAlignment="Top" Margin="12,0" Background="Transparent"
+            Cursor="SizeNorthSouth" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="South" Height="6" VerticalAlignment="Bottom" Margin="12,0" Background="Transparent"
+            Cursor="SizeNorthSouth" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="NorthWest" Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Top"
+            Background="Transparent" Cursor="TopLeftCorner" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="NorthEast" Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Background="Transparent" Cursor="TopRightCorner" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="SouthWest" Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+            Background="Transparent" Cursor="BottomLeftCorner" PointerPressed="OnResizeGripPressed" />
+    <Border Tag="SouthEast" Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+            Background="Transparent" Cursor="BottomRightCorner" PointerPressed="OnResizeGripPressed" />
+  </Grid>
+</Window>

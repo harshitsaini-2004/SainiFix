@@ -1,0 +1,218 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SainiFix.App.ViewModels"
+        xmlns:m="using:SainiFix.Core.Models"
+        x:Class="SainiFix.App.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="SainiFix settings"
+        Icon="avares://SainiFix/Assets/sainifix.png"
+        Width="640" Height="500"
+        MinWidth="440" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        Classes.reduce-motion="{Binding ReduceMotion}"
+        Background="{DynamicResource PanelBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="13">
+
+  <Grid RowDefinitions="Auto,*,32">
+
+    <!-- Narrow layout: the sidebar collapses into a selector (spec section 27.2) -->
+    <ComboBox Grid.Row="0" Margin="20,16,20,0" HorizontalAlignment="Stretch"
+              IsVisible="{Binding IsNarrow}"
+              ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}"
+              AutomationProperties.Name="Settings page" />
+
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+      <Border Grid.Column="0" Width="188" IsVisible="{Binding !IsNarrow}"
+              BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Padding="10">
+        <ListBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}"
+                 Background="Transparent" AutomationProperties.Name="Settings pages">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="m:SettingsSection">
+              <TextBlock Text="{Binding}" Margin="6,4" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <ScrollViewer Grid.Column="1">
+        <StackPanel Margin="20" Spacing="14">
+          <TextBlock Classes="page-title" Text="{Binding SelectedSection}" />
+
+          <!-- General -->
+          <StackPanel IsVisible="{Binding IsGeneral}" Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="section" Text="Using SainiFix" />
+                <TextBlock Classes="body"
+                           Text="Hide keeps SainiFix running in the tray or menu bar. Exit closes it completely and releases its shortcut." />
+                <Button Classes="secondary" HorizontalAlignment="Left" Content="Exit SainiFix" Command="{Binding ExitCommand}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="section" Text="Reset preferences" />
+                <TextBlock Classes="body"
+                           Text="Restores theme, opacity, always-on-top, shortcut and launch-at-login to their defaults. Window size and position, and all other files, are left alone." />
+                <Button Classes="secondary" HorizontalAlignment="Left" Content="Reset to defaults"
+                        Command="{Binding RequestResetCommand}" IsVisible="{Binding !IsConfirmingReset}" />
+                <StackPanel IsVisible="{Binding IsConfirmingReset}" Spacing="10">
+                  <TextBlock Classes="label" Text="Reset all preferences to their defaults?" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Classes="secondary" Content="Cancel" Command="{Binding CancelResetCommand}" />
+                    <Button Classes="destructive" Content="Reset preferences" Command="{Binding ConfirmResetCommand}" />
+                  </StackPanel>
+                </StackPanel>
+                <TextBlock Classes="body" Text="{Binding ResetMessage}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- Appearance -->
+          <StackPanel IsVisible="{Binding IsAppearance}" Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="label" Text="Theme" />
+                <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                          Width="200" Height="36" AutomationProperties.Name="Theme" />
+                <TextBlock Classes="caption" Text="System follows your operating system's light or dark setting." />
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Grid.Column="0" Classes="label" Text="Opacity" />
+                  <TextBlock Grid.Column="1" Classes="caption" Text="{Binding OpacityText}" VerticalAlignment="Center" />
+                </Grid>
+                <Slider Minimum="{Binding MinOpacity}" Maximum="{Binding MaxOpacity}"
+                        Value="{Binding WindowOpacity, Mode=TwoWay}" AutomationProperties.Name="Window opacity" />
+                <TextBlock Classes="caption" Text="The panel never goes below 65% so it always stays readable." />
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Classes="label" Text="Reduce motion" />
+                  <TextBlock Classes="caption" Text="Turns off hover and press animations." />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                              IsChecked="{Binding ReduceMotion, Mode=TwoWay}" AutomationProperties.Name="Reduce motion" />
+              </Grid>
+            </Border>
+          </StackPanel>
+
+          <!-- Window -->
+          <StackPanel IsVisible="{Binding IsWindow}" Spacing="14">
+            <Border Classes="card">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Classes="label" Text="Always on top" />
+                  <TextBlock Classes="caption" Text="Keep SainiFix above other windows. Turn it off to let other windows cover it." />
+                </StackPanel>
+                <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                              IsChecked="{Binding AlwaysOnTop, Mode=TwoWay}" AutomationProperties.Name="Always on top" />
+              </Grid>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="label" Text="Size and position" />
+                <TextBlock Classes="body" Text="{Binding WindowSizeText}" />
+                <TextBlock Classes="body" Text="{Binding WindowPositionText}" />
+                <TextBlock Classes="caption"
+                           Text="SainiFix remembers where you leave it. If that monitor is gone, it reappears on your main screen." />
+                <Button Classes="secondary" HorizontalAlignment="Left" Content="Reset window size and position"
+                        Command="{Binding ResetWindowPlacementCommand}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- Shortcut -->
+          <StackPanel IsVisible="{Binding IsShortcut}" Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="label" Text="Show or hide shortcut" />
+                <ItemsControl ItemsSource="{Binding ShortcutKeys}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="6" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <Border Classes="keycap"><TextBlock Text="{Binding}" /></Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding !IsCapturing}">
+                  <Button Classes="primary" Content="Change shortcut" Command="{Binding BeginCaptureCommand}" />
+                  <Button Classes="secondary" Content="Reset to default" Command="{Binding ResetShortcutCommand}" />
+                </StackPanel>
+
+                <Border Classes="card" IsVisible="{Binding IsCapturing}" Background="{DynamicResource AccentSoftBrush}">
+                  <StackPanel Spacing="8">
+                    <TextBlock Classes="label" Text="Press the new key combination now" />
+                    <TextBlock Classes="body"
+                               Text="Hold Ctrl or Alt and press a letter, number, F1–F12 or Space. Only this one combination is read. Press Esc to cancel." />
+                    <Button Classes="secondary" HorizontalAlignment="Left" Content="Cancel" Command="{Binding CancelCaptureCommand}" />
+                  </StackPanel>
+                </Border>
+
+                <TextBlock Classes="body" Text="{Binding ShortcutMessage}" />
+                <TextBlock Classes="caption"
+                           Text="Global shortcuts currently work on Windows only. On other systems use the tray or menu bar icon." />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- Startup -->
+          <StackPanel IsVisible="{Binding IsStartup}" Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Classes="label" Text="Launch at login" />
+                    <TextBlock Classes="caption" Text="{Binding StartupNote}" />
+                  </StackPanel>
+                  <ToggleSwitch Grid.Column="1" OnContent="" OffContent=""
+                                IsEnabled="{Binding StartupSupported}"
+                                IsChecked="{Binding StartWithWindows, Mode=TwoWay}"
+                                AutomationProperties.Name="Launch at login" />
+                </Grid>
+                <TextBlock Classes="body" Text="{Binding StartupMessage}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- About -->
+          <StackPanel IsVisible="{Binding IsAbout}" Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="section" Text="SainiFix" />
+                <TextBlock Classes="body" Text="Your Desktop. Your Control." />
+                <TextBlock Classes="body" Text="{Binding VersionText}" />
+                <TextBlock Classes="body"
+                           Text="SainiFix is a visible, user-controlled utility. It works offline, sends no data anywhere, and never reads your keystrokes except the single shortcut you set." />
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Your data" />
+                <TextBlock Classes="caption" Text="Settings database and logs are stored here:" />
+                <SelectableTextBlock Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Text="{Binding DataFolder}" />
+                <SelectableTextBlock Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Text="{Binding LogFolder}" />
+                <Button Classes="secondary" HorizontalAlignment="Left" Margin="0,6,0,0" Content="Open log folder"
+                        Command="{Binding OpenLogFolderCommand}" />
+                <TextBlock Classes="caption" Classes.error="True" Text="{Binding AboutMessage}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <TextBlock Grid.Row="2" Classes="caption" Margin="20,0" VerticalAlignment="Center"
+               Text="{Binding StatusMessage}" />
+  </Grid>
+</Window>

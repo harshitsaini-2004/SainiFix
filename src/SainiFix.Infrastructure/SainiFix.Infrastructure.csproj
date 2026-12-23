@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- Versions pinned from the verified restore (.NET SDK 10.0.405). -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <ProjectReference Include="..\SainiFix.Core\SainiFix.Core.csproj" />
+  </ItemGroup>
+</Project>

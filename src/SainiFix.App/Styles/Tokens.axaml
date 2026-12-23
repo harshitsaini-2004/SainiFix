@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Spec section 23. OverlayScrim is written as #AARRGGBB (Avalonia order); the spec lists RRGGBBAA. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0B1220" />
+      <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#111B2E" />
+      <SolidColorBrush x:Key="PanelElevatedBrush" Color="#18243A" />
+      <SolidColorBrush x:Key="PanelHoverBrush" Color="#202F49" />
+      <SolidColorBrush x:Key="BorderSubtleBrush" Color="#29364D" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F4F7FC" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#AAB6C8" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#7E8BA1" />
+      <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#4F8CFF" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#70A2FF" />
+      <SolidColorBrush x:Key="AccentPressedBrush" Color="#3475E8" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#1B3155" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#35B779" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#F2B84B" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#F16B73" />
+      <SolidColorBrush x:Key="FocusRingBrush" Color="#83B2FF" />
+      <SolidColorBrush x:Key="OverlayScrimBrush" Color="#66000000" />
+      <!-- Toggle and slider follow the design tokens (spec section 26) -->
+      <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#4F8CFF" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#70A2FF" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#3475E8" />
+      <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#4F8CFF" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="#18243A" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver" Color="#202F49" />
+      <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#29364D" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#AAB6C8" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="#4F8CFF" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#70A2FF" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#3475E8" />
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="#4F8CFF" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#70A2FF" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#3475E8" />
+      <SolidColorBrush x:Key="SliderTrackFill" Color="#29364D" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F4F6FA" />
+      <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="PanelElevatedBrush" Color="#F8FAFD" />
+      <SolidColorBrush x:Key="PanelHoverBrush" Color="#EDF2F8" />
+      <SolidColorBrush x:Key="BorderSubtleBrush" Color="#DCE3ED" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#172033" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5E6B80" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#8793A5" />
+      <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#2868E8" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#1F58CB" />
+      <SolidColorBrush x:Key="AccentPressedBrush" Color="#174AAE" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#E7EFFF" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#168653" />
+      <SolidColorBrush x:Key="WarningBrush" Color="#A96A00" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#D63D4B" />
+      <SolidColorBrush x:Key="FocusRingBrush" Color="#2868E8" />
+      <SolidColorBrush x:Key="OverlayScrimBrush" Color="#2615243A" />
+      <!-- Toggle and slider follow the design tokens (spec section 26) -->
+      <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#2868E8" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#1F58CB" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#174AAE" />
+      <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#2868E8" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="#F8FAFD" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver" Color="#EDF2F8" />
+      <SolidColorBrush x:Key="ToggleSwitchStrokeOff" Color="#DCE3ED" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOff" Color="#5E6B80" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="#2868E8" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#1F58CB" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#174AAE" />
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="#2868E8" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#1F58CB" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#174AAE" />
+      <SolidColorBrush x:Key="SliderTrackFill" Color="#DCE3ED" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
