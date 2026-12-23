@@ -36,3 +36,4 @@ User data lives in `%APPDATA%\SainiFix\` (`sainifix.db`, `logs\`).
 - Hide keeps SainiFix running. Bring it back with the tray / menu bar icon, the shortcut (Windows: Alt+X by default), or by launching it again.
 - Settings: General, Appearance (theme, opacity), Window (always on top, reset position), Shortcut, Startup (Windows), About.
 - Global shortcut and launch at login are implemented for Windows only. macOS support is planned and untested.
+- ok
